@@ -1,0 +1,947 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avengers: Infinity War</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --red: #d32f2f;
+    --gold: #e8b34b;
+    --bg: #08090e;
+    --card: #151720;
+    --text: #dedee5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: white;
+    font-family: Poppins, sans-serif;
+    overflow-x: hidden;
+}
+
+header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+    background: rgba(0,0,0,.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #ffffff18;
+}
+
+.logo {
+    font-family: Orbitron, sans-serif;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 760px;
+    display: flex;
+    align-items: center;
+    padding: 130px 9% 80px;
+    background:
+        radial-gradient(ellipse at 75% 45%, #71211f55, transparent 45%),
+        linear-gradient(120deg, #08090e, #17101a, #08090e);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "INFINITY";
+    position: absolute;
+    right: -30px;
+    bottom: 20px;
+    font-family: Orbitron, sans-serif;
+    font-size: clamp(70px, 15vw, 190px);
+    font-weight: 900;
+    color: #ffffff06;
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+    animation: heroIn 1.4s ease both;
+}
+
+.tag {
+    color: var(--gold);
+    letter-spacing: 6px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: Orbitron, sans-serif;
+    font-size: clamp(43px, 8vw, 92px);
+    line-height: 1.12;
+    font-weight: 900;
+}
+
+h1 span {
+    color: var(--gold);
+    text-shadow: 0 0 30px #e8b34b55;
+}
+
+.hero p {
+    max-width: 500px;
+    color: #ccc;
+    line-height: 2;
+    margin-top: 25px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 32px;
+    color: white;
+    background: var(--red);
+    text-decoration: none;
+    border-radius: 4px;
+    letter-spacing: 2px;
+    font-size: 12px;
+    transition: .35s;
+}
+
+.btn:hover {
+    background: var(--gold);
+    color: black;
+    transform: translateY(-5px);
+}
+
+section {
+    padding: 100px 9%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.section-heading small {
+    color: var(--red);
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+.section-heading h2 {
+    font-family: Orbitron, sans-serif;
+    font-size: clamp(25px, 4vw, 42px);
+    margin-top: 12px;
+}
+
+.section-heading h2 span {
+    color: var(--gold);
+}
+
+/* IMAGE BOXES */
+
+.scene-image {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #191b25;
+    box-shadow: 0 15px 40px #0008;
+}
+
+.scene-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.scene-image:hover img {
+    transform: scale(1.07);
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px 18px 15px;
+    background: linear-gradient(transparent, #000c);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.image-error {
+    display: none;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, #191b25, #3b1519);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    font-family: Orbitron, sans-serif;
+    color: var(--gold);
+    font-size: 14px;
+}
+
+.scene-image.failed .image-error {
+    display: flex;
+}
+
+.scene-image.failed img {
+    display: none;
+}
+
+/* INTRO */
+
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.intro-text h3,
+.story-text h3 {
+    font-family: Orbitron, sans-serif;
+    font-size: 23px;
+    color: var(--gold);
+    margin-bottom: 22px;
+}
+
+p {
+    color: var(--text);
+    line-height: 2;
+    font-size: 15px;
+}
+
+.intro-text p + p,
+.story-text p + p {
+    margin-top: 15px;
+}
+
+/* STORY */
+
+.story {
+    background: #0e1018;
+}
+
+.story-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+    margin-bottom: 95px;
+}
+
+.story-row:last-child {
+    margin-bottom: 0;
+}
+
+.story-row.reverse .scene-image {
+    order: 2;
+}
+
+.story-text {
+    padding: 10px;
+}
+
+.story-number {
+    display: block;
+    font-family: Orbitron, sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--red);
+    margin-bottom: 17px;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+/* SUITS */
+
+.suits {
+    background: #10121a;
+}
+
+.suits-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.suits-info .story-text {
+    padding: 15px;
+}
+
+/* DOCTOR STRANGE */
+
+.doctor {
+    background:
+        radial-gradient(ellipse at 70% 50%, #145c4a30, transparent 45%),
+        #08090e;
+}
+
+.doctor-card {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 45px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid #e8b34b33;
+    padding: 28px;
+    border-radius: 16px;
+}
+
+.future {
+    font-family: Orbitron, sans-serif;
+    font-size: clamp(30px, 5vw, 57px);
+    color: var(--gold);
+    margin: 20px 0;
+    text-shadow: 0 0 25px #e8b34b44;
+}
+
+.future-label {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* STONES */
+
+.stones {
+    background: #10121a;
+}
+
+.stone-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 45px;
+}
+
+.stone {
+    padding: 28px 20px;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid #ffffff15;
+    text-align: center;
+    transition: .4s;
+}
+
+.stone:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+}
+
+.stone h3 {
+    font-family: Orbitron, sans-serif;
+    font-size: 13px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.stone p {
+    font-size: 12px;
+}
+
+/* ENDING */
+
+.ending {
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center, #761c1c35, transparent 65%),
+        #050609;
+}
+
+.ending-text {
+    max-width: 800px;
+    margin: auto;
+}
+
+.ending .scene-image {
+    max-width: 850px;
+    margin: 45px auto 0;
+}
+
+.ending h2 {
+    font-family: Orbitron, sans-serif;
+    font-size: clamp(35px, 6vw, 68px);
+    color: var(--red);
+    margin-bottom: 30px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+        opacity .9s ease,
+        transform .9s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes heroIn {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 40px 15px;
+    background: #030405;
+    border-top: 1px solid #ffffff15;
+}
+
+footer strong {
+    font-family: Orbitron, sans-serif;
+    color: var(--gold);
+}
+
+footer p {
+    font-size: 12px;
+    color: #777;
+    margin-top: 10px;
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+    .intro,
+    .story-row,
+    .doctor-card,
+    .suits-info {
+        grid-template-columns: 1fr;
+    }
+
+    .story-row.reverse .scene-image {
+        order: 0;
+    }
+
+    .intro {
+        gap: 35px;
+    }
+
+    .stone-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        padding: 20px 5%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+}
+
+/* PHONES */
+
+@media (max-width: 550px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .hero {
+        min-height: 670px;
+        padding: 180px 7% 65px;
+    }
+
+    section {
+        padding: 70px 7%;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .story-row {
+        gap: 25px;
+        margin-bottom: 70px;
+    }
+
+    .story-text {
+        padding: 0;
+    }
+
+    .doctor-card {
+        padding: 16px;
+        gap: 25px;
+    }
+
+    .stone-grid {
+        grid-template-columns: 1fr;
+    }
+
+    p {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MARVEL</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#suits">SUITS</a>
+        <a href="#story">STORY</a>
+        <a href="#doctor">DOCTOR STRANGE</a>
+        <a href="#ending">ENDING</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">MARVEL STUDIOS PRESENTS</div>
+
+        <h1>AVENGERS<br><span>INFINITY WAR</span></h1>
+
+        <p>
+            My favourite movie. A very interesting story
+            about superheroes, Thanos and the Infinity Stones.
+        </p>
+
+        <a href="#about" class="btn">EXPLORE THE MOVIE</a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="section-heading reveal">
+        <small>THE MOVIE</small>
+        <h2>ABOUT <span>THE MOVIE</span></h2>
+    </div>
+
+    <div class="intro reveal">
+
+        <div class="scene-image">
+            <img
+            src="https://www.looper.com/img/gallery/mcu-scenes-that-are-practically-flawless/thors-arrival-in-wakanda-avengers-infinity-war-1732739345.jpg"
+            alt="Thor arrives in Wakanda with Stormbreaker">
+            <div class="image-error">AVENGERS SCENE</div>
+            <div class="image-caption">AVENGERS: INFINITY WAR</div>
+        </div>
+
+        <div class="intro-text">
+            <h3>My Favourite Movie</h3>
+
+            <p>
+                My favorite Move my favorite Move is Avengers Infinity War.
+                In The Move a lot of Peas People. Very very Interesting plot
+                in The Move. Thanos won bu it is not.
+                And in The Move have alot to alot of Interesting Things.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- NEW SUITS -->
+
+<section class="suits" id="suits">
+
+    <div class="section-heading reveal">
+        <small>ADVANCED TECHNOLOGY</small>
+        <h2>THE NEW <span>SUITS</span></h2>
+    </div>
+
+    <div class="suits-info reveal">
+
+        <div class="scene-image">
+            <img
+            src="https://www.looper.com/img/gallery/the-most-paused-movie-moments-of-2018/intro-1545670694.jpg"
+            alt="Iron Man and Spider-Man wearing their suits together">
+            <div class="image-error">IRON MAN & SPIDER-MAN</div>
+            <div class="image-caption">IRON MAN & IRON SPIDER</div>
+        </div>
+
+        <div class="story-text">
+            <span class="story-number">01 / NEW ARMOR</span>
+
+            <h3>Iron Man and Spider-Man</h3>
+
+            <p>
+                The SpiderMan take the new suit and Iron Man.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- THOR -->
+
+<section id="thor">
+
+    <div class="section-heading reveal">
+        <small>THE GOD OF THUNDER</small>
+        <h2>THOR & <span>STORMBREAKER</span></h2>
+    </div>
+
+    <div class="story-row reveal">
+
+        <div class="scene-image">
+            <img
+            src="https://www.looper.com/img/gallery/mcu-scenes-that-are-practically-flawless/thors-arrival-in-wakanda-avengers-infinity-war-1732739345.jpg"
+            alt="Thor with Stormbreaker in Wakanda">
+            <div class="image-error">THOR AND STORMBREAKER</div>
+            <div class="image-caption">THOR'S NEW WEAPON</div>
+        </div>
+
+        <div class="story-text">
+            <span class="story-number">02 / STORMBREAKER</span>
+
+            <h3>Thor's New Weapon</h3>
+
+            <p>
+                The Thor take new gun — Stormbreaker.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SOUL STONE -->
+
+<section class="story" id="soul">
+
+    <div class="section-heading reveal">
+        <small>THE SACRIFICE</small>
+        <h2>THE <span>SOUL STONE</span></h2>
+    </div>
+
+    <div class="story-row reverse reveal">
+
+        <div class="scene-image">
+            <img
+            src="https://cdn.alfabetajuega.com/alfabetajuega/2023/05/thanos-sacrifica-a-gamora-en-vormir-por-la-gema-del-alma.jpg"
+            alt="Thanos and Gamora on Vormir">
+            <div class="image-error">THANOS AND GAMORA</div>
+            <div class="image-caption">VORMIR — SOUL STONE</div>
+        </div>
+
+        <div class="story-text">
+            <span class="story-number">03 / GAMORA</span>
+
+            <h3>Thanos and His Daughter</h3>
+
+            <p>
+                He lost his daughter to take the Soul Stone.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DOCTOR STRANGE -->
+
+<section class="doctor" id="doctor">
+
+    <div class="section-heading reveal">
+        <small>THE FUTURE</small>
+        <h2>DOCTOR <span>STRANGE</span></h2>
+    </div>
+
+    <div class="doctor-card reveal">
+
+        <div class="scene-image">
+            <img
+            src="https://assets.st-note.com/production/uploads/images/14705095/picture_pc_9f19e6130bb5f9a8b1e05cac0d013a68.jpg?width=1200"
+            alt="Doctor Strange using his green magic">
+            <div class="image-error">DOCTOR STRANGE</div>
+            <div class="image-caption">THE FUTURE VISIONS</div>
+        </div>
+
+        <div class="story-text">
+
+            <span class="story-number">04 / FUTURE VISIONS</span>
+
+            <h3>14 Million Futures</h3>
+
+            <div class="future">14,000,605</div>
+
+            <div class="future-label">POSSIBLE FUTURES</div>
+
+            <p style="margin-top: 25px;">
+                And in the Avengers Infinity War Doctor Strange saw
+                1 million future and in one they won and Thanos lost.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- IRON MAN VS THANOS -->
+
+<section class="story" id="ironman">
+
+    <div class="section-heading reveal">
+        <small>THE BATTLE ON TITAN</small>
+        <h2>THANOS VS <span>IRON MAN</span></h2>
+    </div>
+
+    <div class="story-row reveal">
+
+        <div class="scene-image">
+            <img
+            src="https://imgix.ranker.com/user_node_img/50094/1001869081/original/like-tony-stark-thanos-is-cursed-with-knowledge-photo-u1?auto=format&dpr=2&fit=crop&fm=pjpg&q=60&w=355"
+            alt="Thanos overpowers Iron Man on Titan">
+            <div class="image-error">IRON MAN VS THANOS</div>
+            <div class="image-caption">THE BATTLE ON TITAN</div>
+        </div>
+
+        <div class="story-text">
+
+            <span class="story-number">05 / TIME STONE</span>
+
+            <h3>Thanos and Tony Stark</h3>
+
+            <p>
+                He wanted to kill Tony Stark to take the Time Stone
+                and Doctor Strange gave him this stone.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WAKANDA -->
+
+<section id="wakanda">
+
+    <div class="section-heading reveal">
+        <small>THE BIGGEST BATTLE</small>
+        <h2>THE BATTLE OF <span>WAKANDA</span></h2>
+    </div>
+
+    <div class="story-row reverse reveal">
+
+        <div class="scene-image">
+            <img
+            src="https://media.gq-magazin.de/photos/5c9cdb254660781a545cb4a3/3%3A2/w_1600%2Cc_limit/avengers-infinity-war-01.jpg"
+            alt="Avengers fighting Thanos army in Wakanda">
+            <div class="image-error">THE BATTLE OF WAKANDA</div>
+            <div class="image-caption">WAKANDA BATTLE</div>
+        </div>
+
+        <div class="story-text">
+
+            <span class="story-number">06 / BLACK PANTHER</span>
+
+            <h3>Black Panther's Army</h3>
+
+            <p>
+                The Big war been in the Wakanda with Army Black Panther.
+                Thanos won the Iron Man teams.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MIND STONE -->
+
+<section class="story">
+
+    <div class="section-heading reveal">
+        <small>THE FINAL STONE</small>
+        <h2>THE <span>MIND STONE</span></h2>
+    </div>
+
+    <div class="story-row reveal">
+
+        <div class="scene-image">
+            <img
+            src="https://imgix.bustle.com/uploads/image/2021/2/12/3aaf31d6-5e94-4ffe-98ec-f7d67f0a7394-vision-dead-alive.jpg?crop=faces&fit=crop&fm=jpg&h=675&w=1200"
+            alt="Thanos takes the Mind Stone from Vision">
+            <div class="image-error">THANOS AND VISION</div>
+            <div class="image-caption">THE MIND STONE</div>
+        </div>
+
+        <div class="story-text">
+
+            <span class="story-number">07 / VISION</span>
+
+            <h3>Thanos Takes the Mind Stone</h3>
+
+            <p>
+                And he come to Wakanda to take the Mind Stone.
+                When he take it he clicked and 50% people is dead.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- THE SNAP -->
+
+<section class="ending" id="ending">
+
+    <div class="section-heading reveal">
+        <small>THE END OF THE BATTLE</small>
+        <h2>THE <span>SNAP</span></h2>
+    </div>
+
+    <div class="ending-text reveal">
+
+        <h2>50%</h2>
+
+        <p>
+            In The ead Thanos took every Infinity Stones
+            and and 50% people died.
+        </p>
+
+    </div>
+
+    <div class="scene-image reveal">
+
+        <img
+        src="https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_4%3A3%2Cf_auto%2Cq_auto%2Cg_auto/shape/cover/sport/566894-marvel-studios-0-042b79e34c84039114a7b24e7354ba0e.jpg"
+        alt="Thanos with all Infinity Stones">
+
+        <div class="image-error">THE INFINITY SNAP</div>
+
+        <div class="image-caption">THANOS — THE INFINITY GAUNTLET</div>
+
+    </div>
+
+</section>
+
+<footer>
+    <strong>AVENGERS: INFINITY WAR</strong>
+    <p>Created for English Class</p>
+    <p>MARVEL STUDIOS | 2018</p>
+</footer>
+
+<script>
+
+// Reveal animation when scrolling
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// Do not replace failed photos with unrelated movie posters.
+// Show a designed fallback instead.
+
+document.querySelectorAll(".scene-image img").forEach(img => {
+
+    img.addEventListener("error", function() {
+        this.closest(".scene-image").classList.add("failed");
+    });
+
+});
+
+</script>
+
+</body>
+</html>
